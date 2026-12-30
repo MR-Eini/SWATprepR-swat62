@@ -104,7 +104,7 @@ plot_wgn_comparison(climate_lst, met_lst, , "ID20", "ID2", "Climate rcp26m1", "M
 knitr::include_graphics('figs/fig_wng.png')
 ```
 
-Other functions from [Weather data section](../articles/weather.html) are also applicable. This allows to update SWAT+ *.sqlite* [database](https://biopsichas.github.io/SWATprepR/articles/weather.html#wgn-input-function) with climate data, prepare [weather generator](https://biopsichas.github.io/SWATprepR/articles/weather.html#wgn-input-function) parameters, etc.
+Other functions from [Weather data section](../articles/weather.html) are also applicable. This allows to update SWAT+ *.sqlite* [database](https://swativerse.github.io/SWATprepR/articles/weather.html#wgn-input-function) with climate data, prepare [weather generator](https://swativerse.github.io/SWATprepR/articles/weather.html#wgn-input-function) parameters, etc.
 
 ## Preparing SWAT+ climate forsing data
 
