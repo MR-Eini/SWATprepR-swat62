@@ -44,3 +44,21 @@ test_that('atmospheric deposition inputs are validated', {
   valid$NH4_RF[1] <- -1
   expect_error(validate(valid), 'non-negative')
 })
+
+test_that("weather generator keeps 12 months when a variable has a gap", {
+  days <- seq(as.Date("2001-01-01"), as.Date("2002-12-31"), by = "day")
+  n <- length(days)
+  one <- function(name, x) stats::setNames(tibble::tibble(DATE = days, x), c("DATE", name))
+  slr <- rep(10, n); slr[format(days, "%m") == "02"] <- NA
+  set.seed(1)
+  st <- sf::st_as_sf(data.frame(ID = "ID1", Name = "s1", Elevation = 10, x = 20, y = 52),
+                     coords = c("x", "y"), crs = 4326)
+  meteo <- list(stations = st, data = list(ID1 = list(
+    TMP_MAX = one("TMP_MAX", rnorm(n, 12)), TMP_MIN = one("TMP_MIN", rnorm(n, 4)),
+    PCP = one("PCP", pmax(rnorm(n), 0)), RELHUM = one("RELHUM", runif(n)),
+    WNDSPD = one("WNDSPD", runif(n)), SLR = one("SLR", slr), MAXHHR = one("MAXHHR", runif(n)))))
+  wgn <- suppressWarnings(prepare_wgn(meteo))
+  expect_equal(nrow(wgn$wgn_data), 12L)
+  expect_true(all(is.finite(wgn$wgn_data$tmp_max_ave)))
+  expect_equal(wgn$wgn_data$slr_ave[-2], rep(10, 11))
+})

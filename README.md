@@ -16,13 +16,13 @@ Introduction to SWATprepR
 
 # SWATprepR
 
-[![](https://img.shields.io/badge/devel%20version-1.0.13-gold.svg)](https://github.com/biopsichas/SWATprepR)
-[![](https://img.shields.io/github/last-commit/biopsichas/SWATprepR.svg)](https://github.com/biopsichas/SWATprepR/commits/green)
+[![](https://img.shields.io/badge/devel%20version-1.0.14-gold.svg)](https://github.com/swativerse/SWATprepR)
+[![](https://img.shields.io/github/last-commit/swativerse/SWATprepR.svg)](https://github.com/swativerse/SWATprepR/commits/green)
 [![](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![Project Status: Active - The project has reached a stable, usable
 state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
-[![](https://img.shields.io/github/languages/code-size/biopsichas/SWATprepR.svg)](https://github.com/biopsichas/SWATprepR)
+[![](https://img.shields.io/github/languages/code-size/swativerse/SWATprepR.svg)](https://github.com/swativerse/SWATprepR)
 [![License:
 MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://cran.r-project.org/web/licenses/MIT)
 [![](https://img.shields.io/badge/doi-https://doi.org/10.1186/s12302--024--00873--1-yellow.svg)](https://doi.org/https://doi.org/10.1186/s12302-024-00873-1)
@@ -45,7 +45,7 @@ Therefore, we highly recommend trying and using these tools:
   presented in the article by Plunge, Schürz, et al. (2024).
 - [SWATrunR](https://chrisschuerz.github.io/SWATrunR/) - R tool for
   running SWAT models for different parameters and scenarios.
-- [SWATtunR](https://biopsichas.github.io/SWATtunR/) - R tool for soft &
+- [SWATtunR](https://swativerse.github.io/SWATtunR/) - R tool for soft &
   hard calibration, validation of SWAT+ models.
 - [SWATmeasR](https://git.ufz.de/schuerz/swatmeasr) - R tool for
   implementing Natural/Small Water Retention Measures (NSWRMs) in the
@@ -61,20 +61,19 @@ Christoph et al. (2022).
 ## Installation
 
 You can install the development version of `SWATprepR` from
-[GitHub](https://github.com/biopsichas/SWATprepR). Please be aware that
+[GitHub](https://github.com/swativerse/SWATprepR). Please be aware that
 to run the `get_usersoil_table()` function, the `euptf2`
 [package](https://github.com/tkdweber/euptf2) has to be installed. More
-information about this package can be found in the article by Szabó,
-Weynants, and Weber (2020). Other functions might require specific
-packages as well. Please check the documentation of the functions for
-more information.
+information about this package can be found in the article by Szabó et
+al. (2020). Other functions might require specific packages as well.
+Please check the documentation of the functions for more information.
 
 ``` r
 # If the package 'remotes' is not installed run first:
 install.packages("remotes")
 
 # The installation of `SWATprepR`.
-remotes::install_github("biopsichas/SWATprepR")
+remotes::install_github("swativerse/SWATprepR")
 ```
 
 ## Data
@@ -111,16 +110,15 @@ R, allowing you to apply all the functions as described.
 
 ## References
 
-<div id="refs" class="references csl-bib-body hanging-indent"
-entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 
 <div id="ref-optain2022" class="csl-entry">
 
-Christoph, Schürz, Čerkasova Natalja, Farkas Csilla, Nemes Attila,
-Plunge Svajunas, Strauch Michael, Szabó Brigitta, and Piniewski Mikołaj.
-2022. “<span class="nocase">SWAT+ modeling protocol for the assessment
-of water and nutrient retention measures in small agricultural
-catchments</span>.” Zenodo. <https://doi.org/10.5281/zenodo.7463395>.
+Christoph, Schürz, Čerkasova Natalja, Farkas Csilla, et al. 2022.
+*<span class="nocase">SWAT+ modeling protocol for the assessment of
+water and nutrient retention measures in small agricultural
+catchments</span>*. Version 1. Zenodo.
+<https://doi.org/10.5281/zenodo.7463395>.
 
 </div>
 

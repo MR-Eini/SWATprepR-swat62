@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SWATprepR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.13</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.14</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,7 +59,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/biopsichas/SWATprepR/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/swativerse/SWATprepR/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -75,7 +75,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Atmospheric deposition</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/biopsichas/SWATprepR/blob/HEAD/vignettes/deposition.Rmd" class="external-link"><code>vignettes/deposition.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/swativerse/SWATprepR/blob/HEAD/vignettes/deposition.Rmd" class="external-link"><code>vignettes/deposition.Rmd</code></a></small>
       <div class="d-none name"><code>deposition.Rmd</code></div>
     </div>
 
@@ -84,15 +84,16 @@
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>According to <span class="citation">Grizzetti et al. (2005)</span>
-study done in three catchments in Europe atmospheric deposition
-constituted between 3 and 16% of total nitrogen inputs. <span class="citation">Helsinki Commission (2018)</span> report indicates the
-around 30% of nitrogen load to the Baltic Sea comes from atmospheric
-deposition, while it contributes from 1 to 10% of nitrogen load to
-inland surface waters in sea surrounding countries. Therefore setting
-atmospheric deposition to appropriate level should help better constrain
-other parameters responsible for nitrogen transport processes in the
-catchment.</p>
+<p>According to <span class="citation"><span class="nocase">Grizzetti et
+al.</span> (2005)</span> study done in three catchments in Europe
+atmospheric deposition constituted between 3 and 16% of total nitrogen
+inputs. <span class="citation">Helsinki Commission (2018)</span> report
+indicates the around 30% of nitrogen load to the Baltic Sea comes from
+atmospheric deposition, while it contributes from 1 to 10% of nitrogen
+load to inland surface waters in sea surrounding countries. Therefore
+setting atmospheric deposition to appropriate level should help better
+constrain other parameters responsible for nitrogen transport processes
+in the catchment.</p>
 <p><a href="https://swat.tamu.edu/software/plus/" class="external-link">SWAT+</a> considers
 nitrogen deposition (NH4 and NO3), but not phosphorous deposition. Both
 wet and dry deposition is taken into account. Wet deposition is
@@ -197,17 +198,17 @@ read more in <a href="../reference/add_atmo_dep.html">add_atmo_dep</a>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">project_path</span> <span class="op">&lt;-</span> <span class="st">"./output/test"</span></span>
 <span><span class="fu"><a href="../reference/add_atmo_dep.html">add_atmo_dep</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">project_path</span><span class="op">)</span></span></code></pre></div>
-<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-grizzetti2005" class="csl-entry">
-Grizzetti, B., F. Bouraoui, G. de Marsily, and G. Bidoglio. 2005.
-<span>“A Statistical Method for Source Apportionment of Riverine
-Nitrogen Loads.”</span> <em>Journal of Hydrology</em> 304 (1): 302–15.
-https://doi.org/<a href="https://doi.org/10.1016/j.jhydrol.2004.07.036" class="external-link">https://doi.org/10.1016/j.jhydrol.2004.07.036</a>.
+<span class="nocase">Grizzetti, B., F. Bouraoui, G. de Marsily, and G.
+Bidoglio</span>. 2005. <span>“A Statistical Method for Source
+Apportionment of Riverine Nitrogen Loads.”</span> <em>Journal of
+Hydrology</em> 304 (1): 302–15. https://doi.org/<a href="https://doi.org/10.1016/j.jhydrol.2004.07.036" class="external-link">https://doi.org/10.1016/j.jhydrol.2004.07.036</a>.
 </div>
 <div id="ref-helcom2018" class="csl-entry">
-Helsinki Commission. 2018. <span>“<span class="nocase">Sources and
-pathways of nutrients to the Baltic Sea. Baltic Sea Environment
-Proceedings No. 153</span>.”</span>
+Helsinki Commission. 2018. <em><span class="nocase">Sources and pathways
+of nutrients to the Baltic Sea. Baltic Sea Environment Proceedings No.
+153</span></em>.
 </div>
 </div>
 </div>

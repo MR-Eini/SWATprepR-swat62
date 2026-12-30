@@ -23,11 +23,11 @@ library(badger)
 
 # SWATprepR
 
-`r badge_devel("biopsichas/SWATprepR", "gold")`
-`r badge_last_commit("biopsichas/SWATprepR", "green")`
+`r badge_devel("swativerse/SWATprepR", "gold")`
+`r badge_last_commit("swativerse/SWATprepR", "green")`
 `r badge_lifecycle(stage = "stable")`
 `r badge_repostatus("active")`
-`r badge_code_size("biopsichas/SWATprepR")`
+`r badge_code_size("swativerse/SWATprepR")`
 `r badge_license("MIT")`
 `r badge_doi("https://doi.org/10.1186/s12302-024-00873-1", "yellow")`
 
@@ -37,7 +37,7 @@ The goal of `SWATprepR` is to help with the [SWAT+ model](https://swat.tamu.edu/
 - [SWATfarmR](http://chrisschuerz.github.io/SWATfarmR/) - R tool for preparing management schedules for the SWAT model.
 - [SWATdoctR](https://git.ufz.de/schuerz/swatdoctr) - A collection of functions in R and routines for SWAT model diagnostics. The package is presented in the article by @plunge2024a.
 - [SWATrunR](https://chrisschuerz.github.io/SWATrunR/) - R tool for running SWAT models for different parameters and scenarios.
-- [SWATtunR](https://biopsichas.github.io/SWATtunR/) - R tool for soft & hard calibration, validation of SWAT+ models.
+- [SWATtunR](https://swativerse.github.io/SWATtunR/) - R tool for soft & hard calibration, validation of SWAT+ models.
 - [SWATmeasR](https://git.ufz.de/schuerz/swatmeasr) - R tool for implementing Natural/Small Water Retention Measures (NSWRMs) in the SWAT+ models and running scenarios.
 
 <img src="man/figures/swativerse_update.png" title="SWAT packages for R" alt="swativerse logo" width="80%" style="display: block; margin: auto;" />
@@ -46,14 +46,14 @@ Detailed information about packages, workflow steps, input data, SWAT+ parameter
 
 ## Installation
 
-You can install the development version of `SWATprepR` from [GitHub](https://github.com/biopsichas/SWATprepR). Please be aware that to run the `get_usersoil_table()` function, the `euptf2` [package](https://github.com/tkdweber/euptf2) has to be installed. More information about this package can be found in the article by @szabo2020. Other functions might require specific packages as well. Please check the documentation of the functions for more information.
+You can install the development version of `SWATprepR` from [GitHub](https://github.com/swativerse/SWATprepR). Please be aware that to run the `get_usersoil_table()` function, the `euptf2` [package](https://github.com/tkdweber/euptf2) has to be installed. More information about this package can be found in the article by @szabo2020. Other functions might require specific packages as well. Please check the documentation of the functions for more information.
 
 ``` r
 # If the package 'remotes' is not installed run first:
 install.packages("remotes")
 
 # The installation of `SWATprepR`.
-remotes::install_github("biopsichas/SWATprepR")
+remotes::install_github("swativerse/SWATprepR")
 ```
 
 ## Data
