@@ -17,7 +17,7 @@ prepare_ps(
 Nested structure: \code{pt_lst -> data -> Dataframe (name, DATE, flo, ...)},
 \code{pt_lst -> st -> Dataframe (name, Lat, Long)}.
 Additional information on the input variables, which could be used in the template
-files can be found in the SWAT+ documentation: \href{https://swatplus.gitbook.io/io-docs/introduction/point-sources-and-inlets/filename.rec}{'filename'.rec}
+files can be found in the SWAT+ documentation: ['filename'.rec](https://swatplus.gitbook.io/io-docs/introduction/point-sources-and-inlets/filename.rec)
 Point source data can be loaded with \code{\link{load_template}} function
 using 'xlsx' template file.}
 
@@ -34,7 +34,8 @@ Default \code{write_path = NULL}, which is the same as \code{project_path}.}
 corresponding to ids in 'chandeg.con' file. Default \code{cha_shape_path = FALSE},
 which assigns point sources to nearest center point in 'chandeg.con'.
 To activate this parameter provide path to reach file, example \code{cha_shape_path = "my_path/my_channel_shape.shp"},
-point sources will be assigned to nearest channel line.}
+point sources will be assigned to nearest channel line. The shapefile and the point sources
+can have different coordinate systems.}
 }
 \value{
 Text files for SWAT+ model in write_path.

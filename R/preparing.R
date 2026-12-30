@@ -1680,6 +1680,49 @@ extract_rotation <- function(df, start_year, tif_name, r_path, lookup, lu_consta
 
 # Point source data -----------------------------------------------
 
+#' Assign point sources to channels
+#'
+#' @param st sf dataframe with the point source locations and a column 'name'.
+#' @param cha_table Dataframe, 'chandeg.con' of the model.
+#' @param cha_shape_path Path to the channel shapefile, or FALSE.
+#'
+#' @importFrom sf st_as_sf st_nearest_feature st_crs st_transform st_coordinates read_sf
+#' @return Dataframe with name, lon, lat (WGS84) of the point sources and id,
+#'   gis_id, elev, cst, ovfl and rule of the assigned channels.
+#' @keywords internal
+#'
+#' @examples
+#' \dontrun{
+#' assign_ps_channels(pnt_data$st, cha_table, "my_path/cha.shp")
+#' }
+
+assign_ps_channels <- function(st, cha_table, cha_shape_path = FALSE){
+  if(anyDuplicated(st$name)){
+    stop("Point source names in the station table should be unique.")
+  }
+  ## Coordinates in 'chandeg.con' are WGS84, stations can be in any system
+  if(is.na(st_crs(st))){
+    warning("Point sources have no coordinate system. WGS84 (EPSG:4326) is assumed.")
+    st <- st_as_sf(as.data.frame(st), crs = 4326)
+  }
+  st <- st_transform(st, 4326)
+  if(!is.character(cha_shape_path)){
+    warning("No channel shapefile provided. Channel IDs will be assigned based on nearest center point in 'chandeg.con'.")
+    cha <- st_as_sf(cha_table, coords = c("lon", "lat"), crs = 4326)
+    row <- st_nearest_feature(st, cha)
+  } else {
+    cha <- read_sf(cha_shape_path)
+    near <- cha$id[st_nearest_feature(st_transform(st, st_crs(cha)), cha)]
+    row <- match(near, cha_table$id)
+    if(anyNA(row)){
+      stop("Channel(s) of the shapefile not found in 'chandeg.con': ", paste(near[is.na(row)], collapse = ", "))
+    }
+  }
+  xy <- st_coordinates(st)
+  cbind(data.frame(name = st$name, lon = xy[,1], lat = xy[,2]),
+        as.data.frame(cha_table)[row, c("id", "gis_id", "elev", "cst", "ovfl", "rule")])
+}
+
 #' Prepare Point Source Data Model Text Files
 #'
 #' This function prepares text files for a SWAT+ model to represent point source
@@ -1703,7 +1746,8 @@ extract_rotation <- function(df, start_year, tif_name, r_path, lookup, lu_consta
 #'   corresponding to ids in 'chandeg.con' file. Default \code{cha_shape_path = FALSE},
 #'   which assigns point sources to nearest center point in 'chandeg.con'.
 #'   To activate this parameter provide path to reach file, example \code{cha_shape_path = "my_path/my_channel_shape.shp"},
-#'   point sources will be assigned to nearest channel line.
+#'   point sources will be assigned to nearest channel line. The shapefile and the point sources
+#'   can have different coordinate systems.
 #' @importFrom sf st_as_sf st_nearest_feature st_crs st_drop_geometry st_transform read_sf
 #' @importFrom lubridate year
 #' @importFrom dplyr select left_join
@@ -1726,6 +1770,12 @@ prepare_ps <- function(pt_lst, project_path, constant = FALSE, write_path = NULL
   }
   if(project_path == write_path){
     print(paste0("Files in ", project_path, " will be overwritten!!!"))
+  }
+  ## Channel of every point source, by name
+  ps_cha <- assign_ps_channels(pt_lst$st, read_tbl("chandeg.con", project_path), cha_shape_path)
+  ps_miss <- setdiff(unique(pt_lst$data$ob_name), ps_cha$name)
+  if(length(ps_miss) > 0){
+    stop("No station coordinates for point source(s): ", paste(ps_miss, collapse = ", "))
   }
   id <- 0
   for(i in unique(pt_lst$data$ob_name)){
@@ -1801,21 +1851,6 @@ prepare_ps <- function(pt_lst, project_path, constant = FALSE, write_path = NULL
                     quote = FALSE)
       }
 
-      cha_table <- read_tbl("chandeg.con", project_path)
-      if(!is.character(cha_shape_path)){
-        warning("No channel shapefile provided. Channel IDs will be assigned based on nearest center point in 'chandeg.con'.")
-        cha_table <- cha_table %>%
-          st_as_sf(coords = c("lon", "lat"), crs = st_crs(pt_lst$st)$input) %>%
-          .[st_nearest_feature(pt_lst$st, .),] %>%
-          st_drop_geometry
-      } else {
-        cha <- read_sf(cha_shape_path) %>%
-          st_transform(4326) %>%
-          .[st_nearest_feature(pt_lst$st, .),] %>%
-          st_drop_geometry %>%
-          select(id) %>%
-          left_join(cha_table, by = "id")
-      }
     }
     id <- id + 1
     if(constant){
@@ -1825,11 +1860,10 @@ prepare_ps <- function(pt_lst, project_path, constant = FALSE, write_path = NULL
       write.table(paste(sprintf(c(rep('%10s', 4)), c(id, i, t$rec_typ, fname)), collapse = ' '), f_rec_path, append = TRUE,
                   sep = "\t", dec = ".", row.names = FALSE, col.names = FALSE, quote = FALSE)
     }
-    write.table(paste(sprintf(c(rep('%10s', 17)), c(id, i, cha_table[id, "gis_id"][[1]], "0.00001", pt_lst$st[pt_lst$st$name == i, "Lat"][[1]],
-                                                    pt_lst$st[pt_lst$st$name == i, "Long"][[1]], cha_table[id, "elev"][[1]], id,
-                                                    "null", cha_table[id, "cst"][[1]], cha_table[id, "ovfl"][[1]],
-                                                    cha_table[id, "rule"][[1]], 1, "sdc",
-                                                    cha_table[id, "id"][[1]], "tot", 1)),
+    ps_i <- ps_cha[match(i, ps_cha$name),]
+    write.table(paste(sprintf(c(rep('%10s', 17)), c(id, i, ps_i$gis_id, "0.00001", ps_i$lat, ps_i$lon, ps_i$elev, id,
+                                                    "null", ps_i$cst, ps_i$ovfl, ps_i$rule, 1, "sdc",
+                                                    ps_i$id, "tot", 1)),
                       collapse = ' '), f_con_path, append = TRUE, sep = "\t", dec = ".", row.names = FALSE, col.names = FALSE, quote = FALSE)
 
   }
